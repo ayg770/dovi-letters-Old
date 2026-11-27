@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דובי קורא · חמש גרסאות</title>
+<style>
+  :root { --bg: #f4f4f1; --ink: #1d1d1b; --muted: #6b6b66; --card: #fff; --pick: #1f8a4c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0; font-size: 28px; }
+  .lead { color: var(--muted); margin: 6px 0 24px; max-width: 70ch; line-height: 1.5; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); position: relative; }
+  .card.pick { box-shadow: 0 0 0 3px var(--pick); }
+  .badge { position: absolute; top: -12px; left: 14px; background: var(--pick); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .card h2 { margin: 0; font-size: 19px; }
+  .card p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .previews { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .frame { position: relative; width: 100%; aspect-ratio: 390 / 760; overflow: hidden; border-radius: 12px; border: 1px solid #e2e2dc; background: #fff; }
+  .frame iframe { position: absolute; top: 0; right: 0; width: 390px; height: 760px; border: 0; transform-origin: top right; pointer-events: none; }
+  .cap { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+  .open { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--ink); }
+  .pickbox { margin-top: 28px; background: var(--card); border-radius: 16px; padding: 16px 18px; border-right: 5px solid var(--pick); line-height: 1.55; }
+  .pickbox h2 { margin: 0 0 6px; font-size: 20px; }
+  .pickbox ol { margin: 6px 0; padding-inline-start: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>דובי קורא — חמש גרסאות</h1>
+  <p class="lead">בכל גרסה שני מסכים: ההרשמה ומסך הבית עם תפריט המשחקים. התוכן לקוח מהאפליקציה האמיתית. הכוכבים (12) והחיות הם נתוני הדגמה. כל עמוד עובד: אפשר ללחוץ על הכפתורים, למלא את הטופס ולעבור בין המסכים בכפתור הקטן בפינה.</p>
+  <div class="grid" id="grid"></div>
+
+  <section class="pickbox">
+    <h2>ההמלצה שלי: גרסה 1 — המסע</h2>
+    <ol>
+      <li><b>ההתקדמות היא הדבר הראשון שרואים.</b> הכוכבים, התחנות והחיות הופכים לנוף שהילד הולך בו, עם שלט "עוד 8 כוכבים לתחנה הבאה".</li>
+      <li><b>פעולה אחת ברורה.</b> כפתור צהוב גדול לשיעור של היום, והמשחקים מתחתיו.</li>
+      <li><b>קל לקריאה לקורא מתחיל.</b> גופן עגול ומודפס, ניגודיות גבוהה ואריחים גדולים. בנוסף המפה כבר לא נחתכת במחשב.</li>
+    </ol>
+    <p style="margin:6px 0 0">מגרסה 2 הייתי לוקח את <b>הפעימה העדינה של כפתור השיעור</b>.</p>
+  </section>
+</div>
+<script>
+const V = [
+  ['v1.html','1 · המסע','נוף של שמיים ודשא, והדרך עם התחנות היא הגיבורה. גופן עגול, אריחים גדולים.', true],
+  ['v2.html','2 · כפתור אחד','פוסטר בכחול ולימון: כפתור עגול ענק לשיעור, והמשחקים ברשימה פשוטה מתחתיו.'],
+  ['v3.html','3 · אלבום מדבקות','מדבקות מוטות בצבעים חזקים, ואלבום חיות עם משבצות שמחכות להתמלא.'],
+  ['v4.html','4 · לוח התקדמות','לוח מסודר עם סינון לפי סוג משחק, התקדמות בכל משחק, וטבעת כוכבים. נוח גם להורים.'],
+  ['v5.html','5 · המדף של דובי','קיר ירוק ומדפי עץ: כל משחק הוא ספר, והשיעור הוא פתק נעוץ. ההרשמה היא כרטיס קורא.'],
+];
+document.getElementById('grid').innerHTML = V.map(([f,t,d,pick]) => `
+  <article class="card ${pick?'pick':''}">
+    ${pick?'<span class="badge">ההמלצה שלי</span>':''}
+    <h2>${t}</h2><p>${d}</p>
+    <div class="previews">
+      <div><div class="frame"><iframe src="${f}#signup" loading="lazy" title="${t} — הרשמה" tabindex="-1"></iframe></div><div class="cap">הרשמה</div></div>
+      <div><div class="frame"><iframe src="${f}#home" loading="lazy" title="${t} — בית" tabindex="-1"></iframe></div><div class="cap">בית</div></div>
+    </div>
+    <a class="open" href="${f}" target="_blank">פתיחה בגודל מלא ←</a>
+  </article>`).join('');
+function scale(){ document.querySelectorAll('.frame').forEach(fr => fr.querySelector('iframe').style.transform = `scale(${fr.clientWidth/390})`); }
+addEventListener('resize', scale); scale();
+</script>
+</body>
+</html>

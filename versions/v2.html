@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דובי קורא · כפתור אחד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;800&family=Noto+Sans+Hebrew:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #1d3fd0; --blue-deep: #142c9a; --lemon: #ffe14d; --white: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Assistant', system-ui, Arial, sans-serif; background: var(--blue); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+  .display { font-family: 'Secular One', 'Assistant', Arial, sans-serif; }
+  .nikud { font-family: 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; position: relative; }
+
+  /* the giant letter behind everything */
+  .giant { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 0; overflow: hidden; }
+  .giant span { font-size: min(130vw, 900px); line-height: 1; color: rgba(255,255,255,.06); transition: opacity .6s; }
+  main { position: relative; z-index: 1; }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pill { border: 2px solid rgba(255,255,255,.35); background: none; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 16px; }
+  .pill.stars { border-color: var(--lemon); color: var(--lemon); }
+  .round { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: none; font-size: 20px; }
+
+  .hello { text-align: center; margin-top: 7vh; }
+  .hello h1 { font-size: clamp(40px, 11vw, 76px); margin: 0; line-height: 1; letter-spacing: -1px; }
+  .hello p { margin: 10px 0 0; font-size: 19px; opacity: .85; }
+
+  .big { display: grid; place-items: center; margin: 6vh auto 0; width: min(78vw, 340px); aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--lemon); color: var(--blue-deep); box-shadow: 0 14px 0 #c9ad1b, 0 0 0 14px rgba(255,225,77,.18); transition: transform .1s, box-shadow .1s; text-align: center; padding: 24px; }
+  .big:active { transform: translateY(10px); box-shadow: 0 4px 0 #c9ad1b, 0 0 0 14px rgba(255,225,77,.18); }
+  .big .play { font-size: clamp(54px, 16vw, 86px); line-height: 1; }
+  .big b { display: block; font-size: clamp(24px, 6.5vw, 32px); line-height: 1.1; margin-top: 6px; }
+  .big small { display: block; font-size: 15px; font-weight: 600; margin-top: 8px; opacity: .8; }
+  @media (prefers-reduced-motion: no-preference) { .big { animation: breathe 2.8s ease-in-out infinite; } }
+  @keyframes breathe { 50% { box-shadow: 0 14px 0 #c9ad1b, 0 0 0 26px rgba(255,225,77,.12); } }
+
+  .progress { display: flex; justify-content: center; gap: 6px; margin: 34px 0 0; }
+  .progress i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); }
+  .progress i.on { background: var(--lemon); border-color: var(--lemon); }
+  .progress-label { text-align: center; font-size: 16px; margin-top: 8px; opacity: .85; }
+
+  .more { margin-top: 9vh; border-top: 2px solid rgba(255,255,255,.2); padding-top: 18px; }
+  .more h2 { font-size: 26px; margin: 0 0 6px; }
+  .row { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; border-bottom: 2px solid rgba(255,255,255,.12); background: none; padding: 16px 4px; text-align: start; }
+  .row:hover b { color: var(--lemon); }
+  .row .ic { font-size: 30px; width: 40px; text-align: center; flex: none; }
+  .row b { display: block; font-size: 22px; font-family: 'Secular One', Arial, sans-serif; font-weight: 400; }
+  .row small { display: block; font-size: 15px; opacity: .75; }
+  .row .arrow { margin-inline-start: auto; font-size: 22px; opacity: .6; }
+  .plan { display: block; margin: 18px auto 0; border: 2px solid var(--lemon); color: var(--lemon); background: none; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 17px; }
+  .zoo { text-align: center; font-size: 28px; letter-spacing: 6px; margin: 30px 0 70px; }
+  .zoo span.off { filter: grayscale(1) brightness(2); opacity: .18; }
+
+  /* signup: lemon screen */
+  body.lemon { background: var(--lemon); color: var(--blue-deep); }
+  body.lemon .giant span { color: rgba(29,63,208,.06); }
+  .langs { display: flex; gap: 6px; justify-content: center; }
+  .langs button { border: 2px solid var(--blue-deep); background: none; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+  .langs button.on { background: var(--blue-deep); color: var(--lemon); }
+  .title { text-align: center; margin: 5vh 0 4vh; }
+  .title h1 { font-size: clamp(44px, 12vw, 84px); margin: 0; line-height: 1; }
+  .title .nikud { font-size: 30px; letter-spacing: 16px; margin-top: 8px; }
+  form h2 { font-size: 28px; margin: 0 0 4px; }
+  label { display: block; font-weight: 800; font-size: 17px; margin: 18px 0 6px; }
+  input { width: 100%; font: inherit; font-size: 22px; padding: 12px 4px; border: 0; border-bottom: 4px solid var(--blue-deep); background: transparent; color: var(--blue-deep); border-radius: 0; }
+  input:focus { outline: none; border-bottom-color: #fff; }
+  .hint { font-size: 15px; margin: 10px 0 0; opacity: .8; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 420px) { .choice { grid-template-columns: 1fr; } }
+  .opt { border: 3px solid var(--blue-deep); background: none; border-radius: 18px; padding: 12px; text-align: start; }
+  .opt b { display: block; font-size: 19px; }
+  .opt span { font-size: 15px; }
+  .opt.on { background: var(--blue-deep); color: var(--lemon); }
+  .err { color: #c21d1d; font-weight: 800; min-height: 1.3em; margin: 14px 0 0; }
+  .submit { display: block; width: 100%; margin-top: 10px; border: 0; background: var(--blue-deep); color: var(--lemon); border-radius: 999px; padding: 18px; font-family: 'Secular One', Arial, sans-serif; font-size: 26px; box-shadow: 0 8px 0 #0b1a63; }
+  .submit:active { transform: translateY(6px); box-shadow: 0 2px 0 #0b1a63; }
+  .link { display: block; margin: 16px auto 70px; border: 0; background: none; text-decoration: underline; font-weight: 600; font-size: 16px; }
+
+  .toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0b1a63; color: var(--lemon); padding: 12px 18px; border-radius: 14px; font-size: 16px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; z-index: 9; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .review { position: fixed; bottom: 12px; left: 12px; display: flex; gap: 4px; background: rgba(11,26,99,.85); padding: 4px; border-radius: 999px; font-size: 12px; z-index: 9; }
+  .review a { color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 999px; }
+  .review a.on { background: #fff; color: #0b1a63; }
+</style>
+</head>
+<body>
+<nav class="review" aria-label="תצוגת עיצוב"><a href="#signup">הרשמה</a><a href="#home">בית</a></nav>
+<div class="giant" aria-hidden="true"><span class="nikud" id="giant">בָּ</span></div>
+
+<!-- SIGNUP -->
+<main id="signup" class="wrap">
+  <div class="langs" role="group" aria-label="שפה"><button class="on">עברית</button><button>Русский</button><button>فارسی</button></div>
+  <div class="title"><h1 class="display">קוראים בניקוד</h1><div class="nikud">בַּ בִּ בָּ</div></div>
+  <form id="signupForm" novalidate>
+    <h2 class="display">משתמש חדש</h2>
+    <label for="name">שם</label>
+    <input id="name" autocomplete="nickname">
+    <label for="code">קוד אישי (לפחות 4 תווים)</label>
+    <input id="code" type="password" autocomplete="new-password">
+    <label for="code2">שוב, לאימות</label>
+    <input id="code2" type="password" autocomplete="new-password">
+    <p class="hint">עם השם והקוד אפשר להיכנס גם ממכשיר אחר. שמרו אותם.</p>
+    <label>איך קוראים?</label>
+    <div class="choice" role="radiogroup">
+      <button type="button" class="opt on" role="radio" aria-checked="true"><b>הגייה אשכנזית</b><span class="nikud">בָּ = "bo" · בֹּ = "boy" · בֵּ = "bey"</span></button>
+      <button type="button" class="opt" role="radio" aria-checked="false"><b>הגייה רגילה</b><span class="nikud">בָּ = "ba" · בֹּ = "bo" · בֵּ = "be"</span></button>
+    </div>
+    <p class="hint">אפשר לשנות אחר כך בהגדרות.</p>
+    <p class="err" id="err" role="alert"></p>
+    <button class="submit" type="submit">יוצאים לדרך ▶</button>
+    <button type="button" class="link" data-toast="כאן נפתח מסך „כניסה למשתמש קיים”">כבר יש לי משתמש</button>
+  </form>
+</main>
+
+<!-- HOME -->
+<main id="home" class="wrap" hidden>
+  <div class="bar">
+    <button class="pill" data-go="#signup" aria-label="החלפת משתמש">דובי ⇄</button>
+    <div style="display:flex;gap:8px">
+      <span class="pill stars">12 ⭐</span>
+      <button class="round" aria-label="הגדרות" data-toast="כאן נפתחות ההגדרות">⚙️</button>
+    </div>
+  </div>
+
+  <div class="hello">
+    <h1 class="display">דובי, מתחילים?</h1>
+    <p>3 דקות. לחיצה אחת.</p>
+  </div>
+
+  <button class="big" data-toast="כאן מתחיל „שיעור של 3 דקות”">
+    <span><span class="play">▶</span><b class="display">שיעור של 3 דקות</b><small>עבודה א׳: קמץ ופתח עם האות א</small></span>
+  </button>
+
+  <div class="progress" aria-label="2 מתוך 10 כוכבים לחבר הבא" id="progress"></div>
+  <div class="progress-label">עוד 8 כוכבים — ו־🐱 מצטרף</div>
+
+  <section class="more">
+    <h2 class="display">או לבחור משחק</h2>
+    <div id="games"></div>
+    <button class="plan" data-toast="כאן נפתח „מסלול הלימוד”">📋 מסלול הלימוד</button>
+  </section>
+  <div class="zoo" id="zoo" aria-label="החברים למסע"></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const GAMES = [
+  ['👂','שמע ובחר','שומעים ובוחרים'], ['🗣️','קרא בקול','רואים וקוראים'],
+  ['🚂','רכבת ההברות','מיקרופון פתוח, הרכבת נוסעת'], ['🧩','בנה מילה','מחברים הברות'],
+  ['🔍','אותיות דומות','מי מהן?'], ['✅','האות הנכונה','הפוכה, שבורה, או נכונה?'],
+  ['📖','קריאת טקסט','טקסטים משלי'], ['⚡','קריאה בשטף','מילים בזו אחר זו, בקצב שבוחרים'],
+];
+const ANIMALS = ['🐶','🐱','🐰','🐻','🦊','🐼','🐸','🦁','🐯','🐨','🐵','🐧','🐢','🐘','🦒','🦓','🐬','🐙'];
+document.getElementById('games').innerHTML = GAMES.map(([ic,t,s]) =>
+  `<button class="row" data-toast="כאן נפתח המשחק „${t}”"><span class="ic">${ic}</span><span><b>${t}</b><small>${s}</small></span><span class="arrow">‹</span></button>`).join('');
+document.getElementById('progress').innerHTML = Array.from({length:10},(_,i)=>`<i class="${i<2?'on':''}"></i>`).join('');
+document.getElementById('zoo').innerHTML = ANIMALS.map((a,i)=>`<span class="${i<1?'':'off'}">${a}</span>`).join('');
+
+// the giant letter slowly changes vowel
+const vowels = ['בָּ','בַּ','בִּ','בֹּ','בֵּ','בֻּ']; let vi = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  const g = document.getElementById('giant'); g.style.opacity = 0;
+  setTimeout(() => { vi = (vi+1) % vowels.length; g.textContent = vowels[vi]; g.style.opacity = 1; }, 600);
+}, 3500);
+
+function show(){
+  const home = location.hash === '#home';
+  document.getElementById('home').hidden = !home;
+  document.getElementById('signup').hidden = home;
+  document.body.classList.toggle('lemon', !home);
+  document.querySelectorAll('.review a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === (home ? '#home' : '#signup')));
+  scrollTo(0,0);
+}
+addEventListener('hashchange', show); show();
+
+const toastEl = document.getElementById('toast'); let tt;
+function toast(m){ toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('show'), 1800); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+  const g = e.target.closest('[data-go]'); if (g) location.hash = g.dataset.go;
+  const l = e.target.closest('.langs button'); if (l) l.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===l));
+  const o = e.target.closest('.opt'); if (o) o.parentNode.querySelectorAll('.opt').forEach(b=>{ b.classList.toggle('on', b===o); b.setAttribute('aria-checked', b===o); });
+});
+document.getElementById('signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim(), c1 = document.getElementById('code').value, c2 = document.getElementById('code2').value;
+  const err = document.getElementById('err');
+  err.textContent = !name ? 'צריך שם' : c1.length < 4 ? 'הקוד צריך להיות לפחות 4 תווים' : c1 !== c2 ? 'הקודים לא זהים' : '';
+  if (!err.textContent) location.hash = '#home';
+});
+</script>
+</body>
+</html>
